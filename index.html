@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Master Roadmap — Starting May 11, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --surface3: #22222f;
+    --border: #2a2a3a;
+    --border2: #3a3a50;
+    --text: #e8e8f0;
+    --muted: #6b6b85;
+    --accent: #7c6af5;
+    --accent2: #a78bfa;
+    --teal: #2dd4bf;
+    --amber: #fbbf24;
+    --coral: #fb7185;
+    --green: #4ade80;
+    --blue: #60a5fa;
+    --pink: #f472b6;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Sora', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+  }
+  .header-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent2);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .header-sep { flex: 1; }
+  .header-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .today-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: var(--mono);
+    letter-spacing: 1px;
+  }
+
+  /* ── LAYOUT ── */
+  .layout { display: flex; min-height: calc(100vh - 65px); }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border);
+    padding: 16px 0;
+    position: sticky;
+    top: 65px;
+    height: calc(100vh - 65px);
+    overflow-y: auto;
+  }
+  .sidebar::-webkit-scrollbar { width: 3px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  .sidebar-section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 16px 4px;
+  }
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--muted);
+    transition: all .15s;
+    border-left: 2px solid transparent;
+    font-family: var(--sans);
+  }
+  .sidebar-item:hover { color: var(--text); background: var(--surface2); }
+  .sidebar-item.active { color: var(--accent2); border-left-color: var(--accent2); background: rgba(124,106,245,.08); }
+  .sidebar-dot {
+    width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+  }
+  .sidebar-count {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* ── MAIN ── */
+  .main { flex: 1; padding: 24px; overflow-x: hidden; max-width: 960px; }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
+  }
+  .tab-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-family: var(--sans);
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all .15s;
+    font-weight: 400;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.on { color: var(--accent2); border-bottom-color: var(--accent2); font-weight: 600; }
+
+  .tab-panel { display: none; }
+  .tab-panel.on { display: block; }
+
+  /* ── OVERVIEW STATS ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; font-family: var(--mono); }
+  .stat-val { font-size: 22px; font-weight: 700; color: var(--text); }
+  .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ── PHASE TIMELINE ── */
+  .phase-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .phase-block {
+    flex: 1;
+    padding: 10px 12px;
+    border-right: 1px solid var(--border);
+    cursor: pointer;
+    transition: background .15s;
+    min-width: 0;
+  }
+  .phase-block:last-child { border-right: none; }
+  .phase-block:hover { background: var(--surface2); }
+  .phase-block.current { background: rgba(124,106,245,.12); }
+  .pb-label { font-size: 10px; font-family: var(--mono); color: var(--muted); margin-bottom: 3px; }
+  .pb-topic { font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pb-dates { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .pb-bar {
+    height: 3px;
+    border-radius: 2px;
+    margin-top: 6px;
+    background: var(--border2);
+  }
+
+  /* ── CALENDAR ── */
+  .cal-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .cal-month-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: var(--mono);
+  }
+  .cal-month-btn:hover { background: var(--surface3); }
+  .cal-month-title {
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--mono);
+    color: var(--text);
+    min-width: 140px;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .cal-dow {
+    text-align: center;
+    font-size: 10px;
+    font-family: var(--mono);
+    color: var(--muted);
+    padding: 4px 0;
+  }
+  .cal-cell {
+    border-radius: 8px;
+    padding: 6px 4px 5px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    min-height: 58px;
+    transition: all .15s;
+    background: var(--surface);
+  }
+  .cal-cell:hover:not(.cal-empty):not(.cal-weekend-off) { border-color: var(--border2); background: var(--surface2); }
+  .cal-cell.cal-today { border-color: var(--accent) !important; background: rgba(124,106,245,.1) !important; }
+  .cal-cell.cal-selected { border-color: var(--accent2) !important; background: rgba(167,139,250,.12) !important; }
+  .cal-cell.cal-empty { background: transparent; border: none; cursor: default; }
+  .cal-cell.cal-weekend-off { background: var(--surface); opacity: .5; }
+  .cal-cell.cal-past { opacity: .45; }
+  .cal-num {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .cal-cell.cal-today .cal-num { color: var(--accent2); font-weight: 700; }
+  .cal-topic-chip {
+    font-size: 9px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cal-pat-chip {
+    font-size: 9px;
+    color: var(--muted);
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cal-rev-dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--teal);
+    margin-top: 2px;
+  }
+
+  /* ── DAY DETAIL ── */
+  .day-detail {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .dd-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .dd-date { font-size: 16px; font-weight: 700; color: var(--text); font-family: var(--mono); }
+  .dd-chip {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--mono);
+  }
+  .dd-body { padding: 16px 20px; }
+
+  .time-block { margin-bottom: 18px; }
+  .tb-time {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tb-time::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .tb-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .tb-desc { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 8px; }
+
+  .pattern-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  .pc-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent2);
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pc-name::before {
+    content: '▸';
+    color: var(--accent);
+    font-size: 10px;
+  }
+  .q-links { display: flex; flex-wrap: wrap; gap: 5px; }
+  .q-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-family: var(--mono);
+    text-decoration: none;
+    transition: all .15s;
+    border: 1px solid;
+  }
+  .q-link:hover { opacity: .8; transform: translateY(-1px); }
+  .q-easy { color: var(--green); border-color: rgba(74,222,128,.3); background: rgba(74,222,128,.06); }
+  .q-medium { color: var(--amber); border-color: rgba(251,191,36,.3); background: rgba(251,191,36,.06); }
+  .q-hard { color: var(--coral); border-color: rgba(251,113,133,.3); background: rgba(251,113,133,.06); }
+  .q-ext { color: var(--blue); border-color: rgba(96,165,250,.3); background: rgba(96,165,250,.06); }
+  .q-diff {
+    font-size: 9px;
+    font-weight: 700;
+    opacity: .7;
+  }
+
+  .rev-block {
+    background: rgba(45,212,191,.07);
+    border: 1px solid rgba(45,212,191,.25);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--teal);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.6;
+  }
+  .rev-block-icon { flex-shrink: 0; font-size: 14px; }
+
+  .log-block {
+    background: rgba(251,191,36,.06);
+    border: 1px solid rgba(251,191,36,.2);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--amber);
+    line-height: 1.6;
+  }
+
+  /* ── WEEKEND DETAIL ── */
+  .wk-header {
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    font-weight: 700;
+    font-family: var(--mono);
+    color: var(--text);
+  }
+  .wk-slot {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .wk-slot:last-child { border-bottom: none; }
+  .wk-time {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    min-width: 130px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .wk-task { font-size: 13px; color: var(--text); flex: 1; line-height: 1.6; }
+  .wk-tag {
+    font-size: 10px;
+    font-family: var(--mono);
+    padding: 2px 8px;
+    border-radius: 20px;
+    flex-shrink: 0;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* ── REVISION CALENDAR VIEW ── */
+  .rev-legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    align-items: center;
+  }
+  .rev-legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+
+  .rev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .rev-table th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .rev-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .rev-table tr:last-child td { border-bottom: none; }
+  .rev-table tr:hover td { background: var(--surface2); }
+  .rev-day-cell { font-family: var(--mono); color: var(--muted); white-space: nowrap; }
+  .rev-topic-cell { color: var(--text); font-weight: 500; }
+  .rev-action-cell { color: var(--muted); line-height: 1.5; }
+  .rev-tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-family: var(--mono);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .rt-learn { background: rgba(124,106,245,.2); color: var(--accent2); }
+  .rt-revise { background: rgba(45,212,191,.15); color: var(--teal); }
+  .rt-hard { background: rgba(251,113,133,.15); color: var(--coral); }
+  .rt-contest { background: rgba(251,191,36,.15); color: var(--amber); }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  /* ── UTILITY ── */
+  .hidden { display: none; }
+  .mono { font-family: var(--mono); }
+  .text-muted { color: var(--muted); }
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+    margin-top: 20px;
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  /* No-select on nav items */
+  .sidebar-item, .tab-btn, .cal-cell, .phase-block { user-select: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">DSA MASTER</div>
+  <div class="header-sep"></div>
+  <div class="header-date" id="headerDate"></div>
+  <div class="today-badge">LIVE TRACKER</div>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-section-label">Views</div>
+    <div class="sidebar-item active" onclick="showView('overview'); setActive(this)">
+      <span class="sidebar-dot" style="background:var(--accent2)"></span>Overview
+    </div>
+    <div class="sidebar-item" onclick="showView('calendar'); setActive(this)">
+      <span class="sidebar-dot" style="background:var(--teal)"></span>Day-by-Day
+    </div>
+    <div class="sidebar-item" onclick="showView('revision'); setActive(this)">
+      <span class="sidebar-dot" style="background:var(--amber)"></span>Revision Schedule
+    </div>
+    <div class="sidebar-item" onclick="showView('weekend'); setActive(this)">
+      <span class="sidebar-dot" style="background:var(--pink)"></span>Weekend Plan
+    </div>
+
+    <div class="sidebar-section-label" style="margin-top:12px">Topics</div>
+    <div id="topicSidebar"></div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- OVERVIEW TAB -->
+    <div id="v-overview" class="tab-panel on">
+      <div class="tabs">
+        <button class="tab-btn on" onclick="switchTab('overview')">Overview</button>
+      </div>
+
+      <div class="stats-row" id="statsRow"></div>
+
+      <div class="section-title">Phase timeline — from May 11, 2026</div>
+      <div class="phase-row" id="phaseRow"></div>
+
+      <div class="section-title">What to do each night (10 PM – 3 AM)</div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px">
+        <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center">
+          <span style="font-family:var(--mono);font-size:11px;color:var(--accent)">10:00 – 11:00 PM</span>
+          <span style="font-size:13px;font-weight:600;color:var(--text)">Revision hour</span>
+        </div>
+        <div style="padding:10px 16px;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.7">Re-solve 3 problems from exactly 7 days ago — no hints, no looking. Write the pattern name from memory first. This is the most important hour of your day.</div>
+        <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center">
+          <span style="font-family:var(--mono);font-size:11px;color:var(--accent)">11:00 PM – 1:00 AM</span>
+          <span style="font-size:13px;font-weight:600;color:var(--text)">Learn new pattern + solve 3–4 problems</span>
+        </div>
+        <div style="padding:10px 16px;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.7">Video (20 min max) → understand the pattern → solve easy first → then medium. Struggle 15 min before checking approach. Never look at code.</div>
+        <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center">
+          <span style="font-family:var(--mono);font-size:11px;color:var(--accent)">1:00 – 2:30 AM</span>
+          <span style="font-size:13px;font-weight:600;color:var(--text)">Hard practice — 2–3 medium/hard problems</span>
+        </div>
+        <div style="padding:10px 16px;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.7">30 min per problem. Timer on. After 30 min → check approach only → implement yourself. This builds the real pattern-thinking muscle.</div>
+        <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center">
+          <span style="font-family:var(--mono);font-size:11px;color:var(--accent)">2:30 – 3:00 AM</span>
+          <span style="font-size:13px;font-weight:600;color:var(--text)">Log everything</span>
+        </div>
+        <div style="padding:10px 16px;font-size:12px;color:var(--muted);line-height:1.7">Write: problems solved · patterns used · what you got wrong · flag for +3 day and +7 day revision. Go to sleep.</div>
+      </div>
+
+      <div class="section-title">Revision rule</div>
+      <div style="background:rgba(45,212,191,.07);border:1px solid rgba(45,212,191,.25);border-radius:10px;padding:14px 18px;font-size:13px;color:var(--teal);line-height:1.8">
+        Every problem you solve must be revisited at <strong>Day+3</strong>, <strong>Day+7</strong>, and <strong>Day+14</strong>. Check the Revision Schedule tab to see exactly what to revise on which day. Missing revision = losing 70% of what you learned.
+      </div>
+    </div>
+
+    <!-- CALENDAR TAB -->
+    <div id="v-calendar" class="tab-panel">
+      <div class="tabs">
+        <button class="tab-btn on" onclick="">Day-by-Day Calendar</button>
+      </div>
+
+      <div class="cal-header">
+        <button class="cal-month-btn" onclick="changeMonth(-1)">← Prev</button>
+        <div class="cal-month-title" id="calMonthTitle"></div>
+        <button class="cal-month-btn" onclick="changeMonth(1)">Next →</button>
+      </div>
+
+      <div class="cal-grid" id="calDowRow">
+        <div class="cal-dow">Sun</div><div class="cal-dow">Mon</div><div class="cal-dow">Tue</div>
+        <div class="cal-dow">Wed</div><div class="cal-dow">Thu</div><div class="cal-dow">Fri</div><div class="cal-dow">Sat</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+
+      <div id="dayDetail" style="margin-top:16px"></div>
+    </div>
+
+    <!-- REVISION TAB -->
+    <div id="v-revision" class="tab-panel">
+      <div class="tabs">
+        <button class="tab-btn on">Revision Schedule</button>
+      </div>
+
+      <div class="rev-legend">
+        <span><span class="rev-legend-dot" style="background:var(--accent2)"></span>Learn new</span>
+        <span><span class="rev-legend-dot" style="background:var(--teal)"></span>+3 day revision</span>
+        <span><span class="rev-legend-dot" style="background:var(--amber)"></span>+7 day revision</span>
+        <span><span class="rev-legend-dot" style="background:var(--pink)"></span>+14 day revision</span>
+        <span><span class="rev-legend-dot" style="background:var(--coral)"></span>Hard problems</span>
+      </div>
+
+      <table class="rev-table" id="revTable">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Day</th>
+            <th>Topic / Pattern</th>
+            <th>What to do tonight</th>
+            <th>Revision due</th>
+          </tr>
+        </thead>
+        <tbody id="revBody"></tbody>
+      </table>
+    </div>
+
+    <!-- WEEKEND TAB -->
+    <div id="v-weekend" class="tab-panel">
+      <div class="tabs">
+        <button class="tab-btn on">Weekend Plan</button>
+      </div>
+
+      <!-- SATURDAY -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:14px">
+        <div class="wk-header" style="color:var(--teal)">SATURDAY — Deep focus day &nbsp;<span style="font-size:12px;color:var(--muted);font-weight:400">9 AM – 8 PM</span></div>
+        <div class="wk-slot">
+          <span class="wk-time">9:00 – 10:00 AM</span>
+          <span class="wk-task">Review this week's mistake log. Re-read pattern notes you wrote this week. Solve 1 easy warmup problem on the current topic.</span>
+          <span class="wk-tag" style="background:rgba(45,212,191,.15);color:var(--teal)">WARMUP</span>
+        </div>
+        <div class="wk-slot">
+          <span class="wk-time">10:00 AM – 1:00 PM</span>
+          <span class="wk-task">Deep focus: this week's hardest pattern. Watch a detailed video, take notes in your own words, then solve 4 problems on that single pattern back-to-back. No phone. No distractions.</span>
+          <span class="wk-tag" style="background:rgba(124,106,245,.15);color:var(--accent2)">DEEP LEARN</span>
+        </div>
+        <div class="wk-slot">
+          <span class="wk-time">1:00 – 2:30 PM</span>
+          <span class="wk-task">Lunch. Walk outside. Zero coding. Your brain is consolidating — let it.</span>
+          <span class="wk-tag" style="background:rgba(107,107,133,.15);color:var(--muted)">REST</span>
+        </div>
+        <div class="wk-slot">
+          <span class="wk-time">2:30 – 5:30 PM</span>
+          <span class="wk-task">Problem sprint: 5–6 problems from across this week's patterns. Set 30-min timer per problem. After timer: check approach only, not code. Implement yourself. Mix of medium and hard.</span>
+          <span class="wk-tag" style="background:rgba(251,191,36,.15);color:var(--amber)">SPRINT</span>
+        </div>
+        <div class="wk-slot">
+          <span class="wk-time">5:30 – 7:00 PM</span>
+          <span class="wk-task">Spaced revision: pick 4 problems you solved 7–10 days ago. Re-solve completely from scratch. No hints. After: verify with your past solution. Track what you forgot.</span>
+          <span class="wk-tag" style="background:rgba(45,212,191,.15);color:var(--teal)">SPACED REV</span>
+        </div>
+        <div class="wk-slot">
+          <span class="wk-time">7:00 – 8:00 PM</span>
+          <span class="wk-task">Update tracker: problems solved this week, patterns mastered, weak spots, questions flagged for +14 day revision. Sleep early — contest tomorrow.</span>
+          <span class="wk-tag" style="background:rgba(96,165,250,.15);color:var(--blue)">LOG</span>
+        </div>
+      </div>
+
+      <!-- SUNDAY -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:14px">
+        <div class="wk-header" style="color:var(--amber)">SUNDAY — Contest + Revision &nbsp;<span style="font-size:12px;color:var(--muted);font-weight:400">9 AM – 7 PM</span></div>
+        <div class="wk-slot">
+          <span class="wk-time">9:00 – 10:30 AM</span>
+          <span class="wk-task">Spaced revision TEST: pick 5 problems from 14 days ago. Solve on paper first. Timer on. Zero hints. This is a real test — check pass/fail. Problems you fail go back into your list.</span>
+          <span class="wk-tag" style="background:rgba(45,212,191,.15);color:var(--teal)">SPACED TEST</span>
+        </div>
+        <div class="wk-slot">
+          <span class="wk-time">10:30 – 11:30 AM</span>
+          <span class="wk-task">Analyse failures: anything you couldn't solve — relearn the pattern in detail. Write the approach in your own words in your notebook. This is the most valuable 60 minutes of your week.</span>
+          <span class="wk-tag" style="background:rgba(124,106,245,.15);color:var(--accent2)">FIX GAPS</span>
+        </div>
+        <div class="wk-slot">
+          <span class="wk-time">11:30 AM – 2:00 PM</span>
+          <span class="wk-task">Lunch. Rest. Nap if needed.</span>
+          <span class="wk-tag" style="background:rgba(107,107,133,.15);color:var(--muted)">REST</span>
+        </div>
+        <div class="wk-slot">
+          <span class="wk-time">2:00 – 4:00 PM</span>
+          <span class="wk-task">LIVE CONTEST — Codeforces Div 3 or LeetCode Weekly/Biweekly. Attempt every problem. Full time pressure. This exposes your real gaps — no cozy practice environment. Links → Codeforces: codeforces.com/contests | LeetCode: leetcode.com/contest</span>
+          <span class="wk-tag" style="background:rgba(251,113,133,.15);color:var(--coral)">CONTEST</span>
+        </div>
+        <div class="wk-slot">
+          <span class="wk-time">4:00 – 5:30 PM</span>
+          <span class="wk-task">Upsolve: problems you couldn't finish in contest. Struggle 20 min each. Then read editorial (approach only). Implement yourself. Upsolving is where 80% of learning happens.</span>
+          <span class="wk-tag" style="background:rgba(251,191,36,.15);color:var(--amber)">UPSOLVE</span>
+        </div>
+        <div class="wk-slot">
+          <span class="wk-time">5:30 – 7:00 PM</span>
+          <span class="wk-task">Write weekly mistake log: every wrong approach, every pattern you confused, every problem you failed. This becomes next Sunday's revision test source. Then: complete rest. No more coding today.</span>
+          <span class="wk-tag" style="background:rgba(96,165,250,.15);color:var(--blue)">LOG + REST</span>
+        </div>
+      </div>
+
+      <div style="background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.2);border-radius:10px;padding:14px 18px;font-size:13px;color:var(--amber);line-height:1.8">
+        <strong>Key rule:</strong> Weekend = volume + revision. Weeknight = learning + first practice. Never skip Sunday contest — timed pressure reveals real gaps that comfortable practice never will.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+
+const START = new Date(2026,4,11); // May 11 2026
+
+const PHASES = [
+  {
+    id:'graph', topic:'Graphs', days:21, color:'#7c6af5', bg:'rgba(124,106,245,.15)',
+    desc:'BFS, DFS, Dijkstra, Topo Sort, Union-Find, MST, Cycle Detection',
+    patterns:[
+      {name:'BFS traversal', qs:[
+        {t:'Number of Islands',u:'https://leetcode.com/problems/number-of-islands/',d:'e'},
+        {t:'Rotting Oranges',u:'https://leetcode.com/problems/rotting-oranges/',d:'m'},
+        {t:'Shortest Path Binary Matrix',u:'https://leetcode.com/problems/shortest-path-in-binary-matrix/',d:'m'},
+        {t:'01 Matrix',u:'https://leetcode.com/problems/01-matrix/',d:'m'},
+      ]},
+      {name:'DFS traversal', qs:[
+        {t:'Clone Graph',u:'https://leetcode.com/problems/clone-graph/',d:'m'},
+        {t:'Path Exists in Graph',u:'https://leetcode.com/problems/find-if-path-exists-in-graph/',d:'e'},
+        {t:'Pacific Atlantic Water Flow',u:'https://leetcode.com/problems/pacific-atlantic-water-flow/',d:'m'},
+        {t:'Number of Provinces',u:'https://leetcode.com/problems/number-of-provinces/',d:'m'},
+      ]},
+      {name:'Topological sort (Kahn + DFS)', qs:[
+        {t:'Course Schedule',u:'https://leetcode.com/problems/course-schedule/',d:'m'},
+        {t:'Course Schedule II',u:'https://leetcode.com/problems/course-schedule-ii/',d:'m'},
+        {t:'Alien Dictionary',u:'https://leetcode.com/problems/alien-dictionary/',d:'h'},
+        {t:'Longest Path with Diff Adjacent',u:'https://leetcode.com/problems/longest-path-with-different-adjacent-characters/',d:'h'},
+      ]},
+      {name:'Dijkstra / shortest path', qs:[
+        {t:'Network Delay Time',u:'https://leetcode.com/problems/network-delay-time/',d:'m'},
+        {t:'Path with Min Effort',u:'https://leetcode.com/problems/path-with-minimum-effort/',d:'m'},
+        {t:'Cheapest Flights Within K Stops',u:'https://leetcode.com/problems/cheapest-flights-within-k-stops/',d:'m'},
+        {t:'Find the City with Fewest Reachable',u:'https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/',d:'m'},
+      ]},
+      {name:'Union-Find (DSU)', qs:[
+        {t:'Redundant Connection',u:'https://leetcode.com/problems/redundant-connection/',d:'m'},
+        {t:'Accounts Merge',u:'https://leetcode.com/problems/accounts-merge/',d:'m'},
+        {t:'Number of Connected Components',u:'https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/',d:'m'},
+        {t:'Making a Large Island',u:'https://leetcode.com/problems/making-a-large-island/',d:'h'},
+      ]},
+      {name:'MST + Cycle detection', qs:[
+        {t:'Min Cost to Connect All Points',u:'https://leetcode.com/problems/min-cost-to-connect-all-points/',d:'m'},
+        {t:'Find Eventual Safe States',u:'https://leetcode.com/problems/find-eventual-safe-states/',d:'m'},
+        {t:'Cycle in Directed Graph',u:'https://practice.geeksforgeeks.org/problems/detect-cycle-in-a-directed-graph/',d:'m'},
+      ]},
+      {name:'Graph + BFS advanced', qs:[
+        {t:'Word Ladder',u:'https://leetcode.com/problems/word-ladder/',d:'h'},
+        {t:'Minimum Genetic Mutation',u:'https://leetcode.com/problems/minimum-genetic-mutation/',d:'m'},
+        {t:'Snakes and Ladders',u:'https://leetcode.com/problems/snakes-and-ladders/',d:'m'},
+      ]},
+    ]
+  },
+  {
+    id:'dp', topic:'Dynamic Programming', days:21, color:'#2dd4bf', bg:'rgba(45,212,191,.15)',
+    desc:'1D DP, Knapsack, LCS/LIS, Grid DP, Interval DP, DP on Trees',
+    patterns:[
+      {name:'1D DP — Fibonacci style', qs:[
+        {t:'Climbing Stairs',u:'https://leetcode.com/problems/climbing-stairs/',d:'e'},
+        {t:'House Robber',u:'https://leetcode.com/problems/house-robber/',d:'m'},
+        {t:'House Robber II',u:'https://leetcode.com/problems/house-robber-ii/',d:'m'},
+        {t:'Decode Ways',u:'https://leetcode.com/problems/decode-ways/',d:'m'},
+      ]},
+      {name:'0/1 Knapsack', qs:[
+        {t:'Partition Equal Subset Sum',u:'https://leetcode.com/problems/partition-equal-subset-sum/',d:'m'},
+        {t:'Target Sum',u:'https://leetcode.com/problems/target-sum/',d:'m'},
+        {t:'Last Stone Weight II',u:'https://leetcode.com/problems/last-stone-weight-ii/',d:'m'},
+        {t:'Ones and Zeroes',u:'https://leetcode.com/problems/ones-and-zeroes/',d:'m'},
+      ]},
+      {name:'LCS / Edit Distance / String DP', qs:[
+        {t:'Longest Common Subsequence',u:'https://leetcode.com/problems/longest-common-subsequence/',d:'m'},
+        {t:'Edit Distance',u:'https://leetcode.com/problems/edit-distance/',d:'m'},
+        {t:'Distinct Subsequences',u:'https://leetcode.com/problems/distinct-subsequences/',d:'h'},
+        {t:'Interleaving String',u:'https://leetcode.com/problems/interleaving-string/',d:'m'},
+      ]},
+      {name:'LIS pattern', qs:[
+        {t:'Longest Increasing Subsequence',u:'https://leetcode.com/problems/longest-increasing-subsequence/',d:'m'},
+        {t:'Russian Doll Envelopes',u:'https://leetcode.com/problems/russian-doll-envelopes/',d:'h'},
+        {t:'Number of LIS',u:'https://leetcode.com/problems/number-of-longest-increasing-subsequence/',d:'m'},
+      ]},
+      {name:'Grid DP', qs:[
+        {t:'Unique Paths',u:'https://leetcode.com/problems/unique-paths/',d:'m'},
+        {t:'Minimum Path Sum',u:'https://leetcode.com/problems/minimum-path-sum/',d:'m'},
+        {t:'Dungeon Game',u:'https://leetcode.com/problems/dungeon-game/',d:'h'},
+        {t:'Triangle',u:'https://leetcode.com/problems/triangle/',d:'m'},
+      ]},
+      {name:'Interval DP', qs:[
+        {t:'Burst Balloons',u:'https://leetcode.com/problems/burst-balloons/',d:'h'},
+        {t:'Palindrome Partitioning II',u:'https://leetcode.com/problems/palindrome-partitioning-ii/',d:'h'},
+        {t:'Strange Printer',u:'https://leetcode.com/problems/strange-printer/',d:'h'},
+      ]},
+      {name:'DP on Trees / Bitmask', qs:[
+        {t:'House Robber III',u:'https://leetcode.com/problems/house-robber-iii/',d:'m'},
+        {t:'Binary Tree Cameras',u:'https://leetcode.com/problems/binary-tree-cameras/',d:'h'},
+        {t:'Smallest Sufficient Team',u:'https://leetcode.com/problems/smallest-sufficient-team/',d:'h'},
+      ]},
+    ]
+  },
+  {
+    id:'trees', topic:'Trees & BST', days:20, color:'#fbbf24', bg:'rgba(251,191,36,.15)',
+    desc:'Traversals, BST, LCA, Tree DP, Level Order, Segment Trees',
+    patterns:[
+      {name:'Tree traversals (all 3)', qs:[
+        {t:'Binary Tree Inorder Traversal',u:'https://leetcode.com/problems/binary-tree-inorder-traversal/',d:'e'},
+        {t:'Flatten Binary Tree to Linked List',u:'https://leetcode.com/problems/flatten-binary-tree-to-linked-list/',d:'m'},
+        {t:'Construct from Preorder+Inorder',u:'https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/',d:'m'},
+      ]},
+      {name:'Level order BFS', qs:[
+        {t:'Level Order Traversal',u:'https://leetcode.com/problems/binary-tree-level-order-traversal/',d:'m'},
+        {t:'Right Side View',u:'https://leetcode.com/problems/binary-tree-right-side-view/',d:'m'},
+        {t:'Zigzag Level Order',u:'https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/',d:'m'},
+        {t:'Maximum Width of Binary Tree',u:'https://leetcode.com/problems/maximum-width-of-binary-tree/',d:'m'},
+      ]},
+      {name:'BST operations', qs:[
+        {t:'Validate BST',u:'https://leetcode.com/problems/validate-binary-search-tree/',d:'m'},
+        {t:'Kth Smallest in BST',u:'https://leetcode.com/problems/kth-smallest-element-in-a-bst/',d:'m'},
+        {t:'LCA of BST',u:'https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/',d:'m'},
+        {t:'Convert Sorted Array to BST',u:'https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/',d:'e'},
+      ]},
+      {name:'Tree paths & LCA', qs:[
+        {t:'Binary Tree Max Path Sum',u:'https://leetcode.com/problems/binary-tree-maximum-path-sum/',d:'h'},
+        {t:'LCA of Binary Tree',u:'https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/',d:'m'},
+        {t:'Path Sum II',u:'https://leetcode.com/problems/path-sum-ii/',d:'m'},
+        {t:'Sum Root to Leaf Numbers',u:'https://leetcode.com/problems/sum-root-to-leaf-numbers/',d:'m'},
+      ]},
+      {name:'Diameter / depth / shape', qs:[
+        {t:'Diameter of Binary Tree',u:'https://leetcode.com/problems/diameter-of-binary-tree/',d:'e'},
+        {t:'Balanced Binary Tree',u:'https://leetcode.com/problems/balanced-binary-tree/',d:'e'},
+        {t:'Symmetric Tree',u:'https://leetcode.com/problems/symmetric-tree/',d:'e'},
+        {t:'Serialize and Deserialize Binary Tree',u:'https://leetcode.com/problems/serialize-and-deserialize-binary-tree/',d:'h'},
+      ]},
+    ]
+  },
+  {
+    id:'arrays', topic:'Arrays & Strings', days:20, color:'#fb7185', bg:'rgba(251,113,133,.15)',
+    desc:'Two Pointers, Sliding Window, Prefix Sum, Binary Search, Sorting',
+    patterns:[
+      {name:'Two pointers', qs:[
+        {t:'3Sum',u:'https://leetcode.com/problems/3sum/',d:'m'},
+        {t:'Container With Most Water',u:'https://leetcode.com/problems/container-with-most-water/',d:'m'},
+        {t:'Trapping Rain Water',u:'https://leetcode.com/problems/trapping-rain-water/',d:'h'},
+        {t:'4Sum',u:'https://leetcode.com/problems/4sum/',d:'m'},
+      ]},
+      {name:'Sliding window', qs:[
+        {t:'Longest Substring Without Repeat',u:'https://leetcode.com/problems/longest-substring-without-repeating-characters/',d:'m'},
+        {t:'Minimum Window Substring',u:'https://leetcode.com/problems/minimum-window-substring/',d:'h'},
+        {t:'Fruit Into Baskets',u:'https://leetcode.com/problems/fruit-into-baskets/',d:'m'},
+        {t:'Max Consecutive Ones III',u:'https://leetcode.com/problems/max-consecutive-ones-iii/',d:'m'},
+      ]},
+      {name:'Prefix sum + hashing', qs:[
+        {t:'Subarray Sum Equals K',u:'https://leetcode.com/problems/subarray-sum-equals-k/',d:'m'},
+        {t:'Product of Array Except Self',u:'https://leetcode.com/problems/product-of-array-except-self/',d:'m'},
+        {t:'Contiguous Array',u:'https://leetcode.com/problems/contiguous-array/',d:'m'},
+        {t:'Range Sum Query 2D',u:'https://leetcode.com/problems/range-sum-query-2d-immutable/',d:'m'},
+      ]},
+      {name:'Binary search on answer', qs:[
+        {t:'Search in Rotated Sorted Array',u:'https://leetcode.com/problems/search-in-rotated-sorted-array/',d:'m'},
+        {t:'Find Minimum in Rotated Array',u:'https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/',d:'m'},
+        {t:'Koko Eating Bananas',u:'https://leetcode.com/problems/koko-eating-bananas/',d:'m'},
+        {t:'Median of Two Sorted Arrays',u:'https://leetcode.com/problems/median-of-two-sorted-arrays/',d:'h'},
+      ]},
+      {name:'Sorting + custom comparators', qs:[
+        {t:'Merge Intervals',u:'https://leetcode.com/problems/merge-intervals/',d:'m'},
+        {t:'Sort Colors (Dutch National Flag)',u:'https://leetcode.com/problems/sort-colors/',d:'m'},
+        {t:'Largest Number',u:'https://leetcode.com/problems/largest-number/',d:'m'},
+        {t:'Maximum Gap',u:'https://leetcode.com/problems/maximum-gap/',d:'h'},
+      ]},
+    ]
+  },
+  {
+    id:'stack', topic:'Stack, Queue & Heap', days:20, color:'#60a5fa', bg:'rgba(96,165,250,.15)',
+    desc:'Monotonic Stack, Deque, Priority Queue, Top-K, Merge K',
+    patterns:[
+      {name:'Monotonic stack', qs:[
+        {t:'Daily Temperatures',u:'https://leetcode.com/problems/daily-temperatures/',d:'m'},
+        {t:'Largest Rectangle in Histogram',u:'https://leetcode.com/problems/largest-rectangle-in-histogram/',d:'h'},
+        {t:'Next Greater Element I',u:'https://leetcode.com/problems/next-greater-element-i/',d:'e'},
+        {t:'Next Greater Element II',u:'https://leetcode.com/problems/next-greater-element-ii/',d:'m'},
+      ]},
+      {name:'Stack simulation', qs:[
+        {t:'Valid Parentheses',u:'https://leetcode.com/problems/valid-parentheses/',d:'e'},
+        {t:'Decode String',u:'https://leetcode.com/problems/decode-string/',d:'m'},
+        {t:'Evaluate Reverse Polish Notation',u:'https://leetcode.com/problems/evaluate-reverse-polish-notation/',d:'m'},
+        {t:'Basic Calculator II',u:'https://leetcode.com/problems/basic-calculator-ii/',d:'m'},
+      ]},
+      {name:'Deque / sliding window max', qs:[
+        {t:'Sliding Window Maximum',u:'https://leetcode.com/problems/sliding-window-maximum/',d:'h'},
+        {t:'Jump Game VI',u:'https://leetcode.com/problems/jump-game-vi/',d:'m'},
+        {t:'Constrained Subsequence Sum',u:'https://leetcode.com/problems/constrained-subsequence-sum/',d:'h'},
+      ]},
+      {name:'Heap — Top K + Two Heaps', qs:[
+        {t:'Kth Largest Element in Array',u:'https://leetcode.com/problems/kth-largest-element-in-an-array/',d:'m'},
+        {t:'Top K Frequent Elements',u:'https://leetcode.com/problems/top-k-frequent-elements/',d:'m'},
+        {t:'Find Median from Data Stream',u:'https://leetcode.com/problems/find-median-from-data-stream/',d:'h'},
+        {t:'Task Scheduler',u:'https://leetcode.com/problems/task-scheduler/',d:'m'},
+      ]},
+      {name:'Merge K sorted + Heap', qs:[
+        {t:'Merge K Sorted Lists',u:'https://leetcode.com/problems/merge-k-sorted-lists/',d:'h'},
+        {t:'Kth Smallest in Sorted Matrix',u:'https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/',d:'m'},
+        {t:'Smallest Range from K Lists',u:'https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/',d:'h'},
+      ]},
+    ]
+  },
+  {
+    id:'backtrack', topic:'Backtracking & Greedy', days:20, color:'#4ade80', bg:'rgba(74,222,128,.15)',
+    desc:'Subsets, Permutations, Grid Backtracking, Activity Selection, Interval Greedy',
+    patterns:[
+      {name:'Subsets and combinations', qs:[
+        {t:'Subsets',u:'https://leetcode.com/problems/subsets/',d:'m'},
+        {t:'Subsets II',u:'https://leetcode.com/problems/subsets-ii/',d:'m'},
+        {t:'Combination Sum',u:'https://leetcode.com/problems/combination-sum/',d:'m'},
+        {t:'Combination Sum II',u:'https://leetcode.com/problems/combination-sum-ii/',d:'m'},
+      ]},
+      {name:'Permutations', qs:[
+        {t:'Permutations',u:'https://leetcode.com/problems/permutations/',d:'m'},
+        {t:'Permutations II',u:'https://leetcode.com/problems/permutations-ii/',d:'m'},
+        {t:'Letter Combinations Phone Number',u:'https://leetcode.com/problems/letter-combinations-of-a-phone-number/',d:'m'},
+      ]},
+      {name:'Grid / tree backtracking', qs:[
+        {t:'N-Queens',u:'https://leetcode.com/problems/n-queens/',d:'h'},
+        {t:'Word Search',u:'https://leetcode.com/problems/word-search/',d:'m'},
+        {t:'Sudoku Solver',u:'https://leetcode.com/problems/sudoku-solver/',d:'h'},
+        {t:'Palindrome Partitioning',u:'https://leetcode.com/problems/palindrome-partitioning/',d:'m'},
+      ]},
+      {name:'Greedy — interval + activity', qs:[
+        {t:'Jump Game',u:'https://leetcode.com/problems/jump-game/',d:'m'},
+        {t:'Non-overlapping Intervals',u:'https://leetcode.com/problems/non-overlapping-intervals/',d:'m'},
+        {t:'Meeting Rooms II',u:'https://leetcode.com/problems/meeting-rooms-ii/',d:'m'},
+        {t:'Minimum Number of Arrows',u:'https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/',d:'m'},
+      ]},
+      {name:'Greedy — other patterns', qs:[
+        {t:'Gas Station',u:'https://leetcode.com/problems/gas-station/',d:'m'},
+        {t:'Candy',u:'https://leetcode.com/problems/candy/',d:'h'},
+        {t:'Partition Labels',u:'https://leetcode.com/problems/partition-labels/',d:'m'},
+      ]},
+    ]
+  },
+  {
+    id:'misc', topic:'Trie + Bit + LinkedList', days:20, color:'#f472b6', bg:'rgba(244,114,182,.15)',
+    desc:'Trie, Bit Manipulation, Linked List tricks, Segment Tree basics',
+    patterns:[
+      {name:'Trie — insert / search / prefix', qs:[
+        {t:'Implement Trie',u:'https://leetcode.com/problems/implement-trie-prefix-tree/',d:'m'},
+        {t:'Word Search II',u:'https://leetcode.com/problems/word-search-ii/',d:'h'},
+        {t:'Design Add and Search Words',u:'https://leetcode.com/problems/design-add-and-search-words-data-structure/',d:'m'},
+        {t:'Replace Words',u:'https://leetcode.com/problems/replace-words/',d:'m'},
+      ]},
+      {name:'Bit manipulation', qs:[
+        {t:'Single Number',u:'https://leetcode.com/problems/single-number/',d:'e'},
+        {t:'Counting Bits',u:'https://leetcode.com/problems/counting-bits/',d:'e'},
+        {t:'Sum of Two Integers',u:'https://leetcode.com/problems/sum-of-two-integers/',d:'m'},
+        {t:'Maximum XOR of Two Numbers',u:'https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/',d:'m'},
+      ]},
+      {name:'Linked list tricks', qs:[
+        {t:'Reverse Linked List II',u:'https://leetcode.com/problems/reverse-linked-list-ii/',d:'m'},
+        {t:'LRU Cache',u:'https://leetcode.com/problems/lru-cache/',d:'m'},
+        {t:'Copy List with Random Pointer',u:'https://leetcode.com/problems/copy-list-with-random-pointer/',d:'m'},
+        {t:'Merge K Sorted Lists',u:'https://leetcode.com/problems/merge-k-sorted-lists/',d:'h'},
+      ]},
+      {name:'Segment tree / BIT basics', qs:[
+        {t:'Range Sum Query Mutable',u:'https://leetcode.com/problems/range-sum-query-mutable/',d:'m'},
+        {t:'Count of Smaller Numbers After Self',u:'https://leetcode.com/problems/count-of-smaller-numbers-after-self/',d:'h'},
+        {t:'Falling Squares',u:'https://leetcode.com/problems/falling-squares/',d:'h'},
+      ]},
+    ]
+  },
+  {
+    id:'contest', topic:'Contest Mode', days:20, color:'#e879f9', bg:'rgba(232,121,249,.15)',
+    desc:'Mixed problems, company sets, timed sessions, mock interviews',
+    patterns:[
+      {name:'LeetCode weekly contest', qs:[
+        {t:'LeetCode Contest page',u:'https://leetcode.com/contest/',d:'ext'},
+        {t:'LeetCode Biweekly Contest',u:'https://leetcode.com/contest/',d:'ext'},
+      ]},
+      {name:'Codeforces Div 3', qs:[
+        {t:'Codeforces Contests',u:'https://codeforces.com/contests',d:'ext'},
+        {t:'Codeforces Problemset A-C level',u:'https://codeforces.com/problemset',d:'ext'},
+      ]},
+      {name:'Company tag sets', qs:[
+        {t:'Google — LeetCode tag',u:'https://leetcode.com/company/google/',d:'ext'},
+        {t:'Amazon — LeetCode tag',u:'https://leetcode.com/company/amazon/',d:'ext'},
+        {t:'Microsoft — LeetCode tag',u:'https://leetcode.com/company/microsoft/',d:'ext'},
+        {t:'NeetCode 150',u:'https://neetcode.io/practice',d:'ext'},
+      ]},
+      {name:'Mixed revision + timed', qs:[
+        {t:'Striver SDE Sheet',u:'https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems/',d:'ext'},
+        {t:'Blind 75',u:'https://leetcode.com/discuss/general-discussion/460599/blind-75-leetcode-questions',d:'ext'},
+      ]},
+    ]
+  },
+];
+
+// ─── COMPUTE DATES ──────────────────────────────────────────────────────────
+
+function addDays(d, n) {
+  const r = new Date(d);
+  r.setDate(r.getDate() + n);
+  return r;
+}
+function fmt(d) {
+  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+}
+function fmtFull(d) {
+  return d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+function isWeekend(d) { return d.getDay() === 0 || d.getDay() === 6; }
+
+// Build schedule: each phase gets N weekdays (skip weekends)
+function buildSchedule() {
+  let cur = new Date(START);
+  const schedule = []; // array of {date, phaseIdx, dayNum, patternIdx, isWeekend}
+  
+  for (let pi = 0; pi < PHASES.length; pi++) {
+    const ph = PHASES[pi];
+    let weekdays = 0;
+    ph.startDate = new Date(cur);
+    
+    while (weekdays < ph.days) {
+      const entry = { date: new Date(cur), phaseIdx: pi, dayNum: weekdays + 1 };
+      if (!isWeekend(cur)) {
+        entry.patternIdx = weekdays % ph.patterns.length;
+        weekdays++;
+      } else {
+        entry.weekend = true;
+      }
+      schedule.push(entry);
+      cur = addDays(cur, 1);
+    }
+    // advance past any trailing weekend days to start next phase on weekday
+    while (isWeekend(cur)) {
+      schedule.push({ date: new Date(cur), phaseIdx: pi, weekend: true, tail: true });
+      cur = addDays(cur, 1);
+    }
+    ph.endDate = addDays(cur, -1);
+  }
+  return schedule;
+}
+
+const SCHEDULE = buildSchedule();
+
+// ─── HELPERS ────────────────────────────────────────────────────────────────
+
+function dateKey(d) {
+  return d.getFullYear() + '-' + String(d.getMonth()).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+const scheduleMap = {};
+SCHEDULE.forEach(e => { scheduleMap[dateKey(e.date)] = e; });
+
+function getEntry(d) { return scheduleMap[dateKey(d)]; }
+
+const TODAY = new Date(2026,4,11);
+
+// ─── INIT HEADER ────────────────────────────────────────────────────────────
+
+document.getElementById('headerDate').textContent =
+  TODAY.toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+// ─── OVERVIEW ───────────────────────────────────────────────────────────────
+
+function initOverview() {
+  // stats
+  const totalDays = PHASES.reduce((a,p) => a + p.days, 0);
+  const totalProblems = PHASES.reduce((a,p) => a + p.patterns.reduce((b,pat) => b + pat.qs.length, 0), 0);
+  const lastPhase = PHASES[PHASES.length-1];
+  const endDate = lastPhase.endDate || addDays(START, totalDays * 2);
+
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-card"><div class="stat-label">START DATE</div><div class="stat-val">May 11</div><div class="stat-sub">2026</div></div>
+    <div class="stat-card"><div class="stat-label">END DATE</div><div class="stat-val">${fmt(endDate)}</div><div class="stat-sub">2026</div></div>
+    <div class="stat-card"><div class="stat-label">WEEKDAY STUDY DAYS</div><div class="stat-val">${totalDays}</div><div class="stat-sub">across all topics</div></div>
+    <div class="stat-card"><div class="stat-label">TOTAL PROBLEMS</div><div class="stat-val">${totalProblems}+</div><div class="stat-sub">with revision repeats</div></div>
+    <div class="stat-card"><div class="stat-label">DAILY STUDY</div><div class="stat-val">5h</div><div class="stat-sub">10 PM – 3 AM</div></div>
+  `;
+
+  // phase row
+  const row = document.getElementById('phaseRow');
+  PHASES.forEach((ph, i) => {
+    const div = document.createElement('div');
+    div.className = 'phase-block';
+    div.style.borderLeft = `3px solid ${ph.color}`;
+    div.innerHTML = `
+      <div class="pb-label">PHASE ${i+1} · ${ph.days} days</div>
+      <div class="pb-topic">${ph.topic}</div>
+      <div class="pb-dates">${fmt(ph.startDate)} → ${fmt(ph.endDate)}</div>
+      <div class="pb-bar" style="background:${ph.color}"></div>
+    `;
+    div.onclick = () => { showView('calendar'); setActiveSidebar(ph.id); };
+    row.appendChild(div);
+  });
+
+  // sidebar topics
+  const sb = document.getElementById('topicSidebar');
+  PHASES.forEach(ph => {
+    const el = document.createElement('div');
+    el.className = 'sidebar-item';
+    el.id = 'sb-' + ph.id;
+    el.innerHTML = `<span class="sidebar-dot" style="background:${ph.color}"></span>${ph.topic}<span class="sidebar-count">${ph.days}d</span>`;
+    el.onclick = () => { showView('calendar'); scrollToPhase(ph); setActiveSidebar(ph.id); };
+    sb.appendChild(el);
+  });
+}
+
+// ─── CALENDAR ───────────────────────────────────────────────────────────────
+
+let calMonth = new Date(2026, 4, 1);
+let selectedDate = null;
+
+function renderCalendar() {
+  const title = calMonth.toLocaleDateString('en-IN', { month:'long', year:'numeric' });
+  document.getElementById('calMonthTitle').textContent = title;
+
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+
+  const first = new Date(calMonth.getFullYear(), calMonth.getMonth(), 1);
+  const last = new Date(calMonth.getFullYear(), calMonth.getMonth()+1, 0);
+
+  // empty cells before first
+  for (let i = 0; i < first.getDay(); i++) {
+    const empty = document.createElement('div');
+    empty.className = 'cal-cell cal-empty';
+    grid.appendChild(empty);
+  }
+
+  for (let d = 1; d <= last.getDate(); d++) {
+    const date = new Date(calMonth.getFullYear(), calMonth.getMonth(), d);
+    const entry = getEntry(date);
+    const isTodayD = date.toDateString() === TODAY.toDateString();
+    const isWk = isWeekend(date);
+    const isPast = date < TODAY && !isTodayD;
+    const isSelected = selectedDate && date.toDateString() === selectedDate.toDateString();
+    const isInRange = entry !== undefined;
+
+    const cell = document.createElement('div');
+    let cls = 'cal-cell';
+    if (isTodayD) cls += ' cal-today';
+    if (isSelected) cls += ' cal-selected';
+    if (isWk) cls += ' cal-weekend-off';
+    if (isPast && !isWk) cls += ' cal-past';
+    if (!isInRange && !isWk) cls += ' cal-empty';
+    cell.className = cls;
+
+    let inner = `<div class="cal-num">${d}</div>`;
+
+    if (entry && !entry.weekend) {
+      const ph = PHASES[entry.phaseIdx];
+      const pat = ph.patterns[entry.patternIdx];
+      inner += `<span class="cal-topic-chip" style="background:${ph.bg};color:${ph.color}">${ph.topic.split(' ')[0]}</span>`;
+      inner += `<span class="cal-pat-chip">${pat ? pat.name.split('(')[0].trim().substring(0,20) : ''}</span>`;
+      // revision dots
+      const revDay3 = addDays(date, 3), revDay7 = addDays(date, 7);
+      if (getEntry(revDay3) || getEntry(revDay7)) {
+        inner += `<span class="cal-rev-dot" title="revision due"></span>`;
+      }
+    } else if (isWk && isInRange) {
+      const ph = PHASES[entry.phaseIdx];
+      inner += `<span class="cal-topic-chip" style="background:rgba(107,107,133,.15);color:var(--muted)">${date.getDay()===6?'Sat':'Sun'}</span>`;
+    }
+
+    cell.innerHTML = inner;
+    if (isInRange || isTodayD) {
+      cell.style.cursor = 'pointer';
+      cell.onclick = (() => {
+        const dd = new Date(date);
+        return () => { selectedDate = dd; renderCalendar(); showDayDetail(dd); };
+      })();
+    }
+    grid.appendChild(cell);
+  }
+}
+
+function changeMonth(dir) {
+  calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + dir, 1);
+  renderCalendar();
+}
+
+function showDayDetail(d) {
+  const container = document.getElementById('dayDetail');
+  const entry = getEntry(d);
+
+  if (!entry) {
+    container.innerHTML = `<div class="day-detail"><div class="dd-header"><div class="dd-date">${fmtFull(d)}</div><div class="dd-chip" style="background:rgba(107,107,133,.15);color:var(--muted)">Not in plan</div></div></div>`;
+    return;
+  }
+
+  if (entry.weekend) {
+    const isSat = d.getDay() === 6;
+    const ph = PHASES[entry.phaseIdx];
+    container.innerHTML = `<div class="day-detail">
+      <div class="dd-header">
+        <div class="dd-date">${fmtFull(d)}</div>
+        <div class="dd-chip" style="background:${ph.bg};color:${ph.color}">${ph.topic}</div>
+        <div class="dd-chip" style="background:rgba(45,212,191,.15);color:var(--teal)">${isSat ? 'Deep Focus Day' : 'Contest + Revision'}</div>
+      </div>
+      <div class="dd-body">
+        <div class="tb-desc">${isSat
+          ? 'Today is deep focus Saturday. See the Weekend Plan tab for the full hour-by-hour schedule.'
+          : 'Today is contest Sunday. Spaced revision test 9 AM → Fix gaps → Contest 2 PM → Upsolve → Mistake log.'
+        }</div>
+        <div class="rev-block"><span class="rev-block-icon">↻</span>
+          ${isSat
+            ? `Current topic: <strong>${ph.topic}</strong>. Focus on the hardest pattern this week. Sprint 5–6 problems in the afternoon.`
+            : `Revise problems from ${fmt(addDays(d,-14))} and ${fmt(addDays(d,-7))}. Participate in Codeforces Div 3 or LeetCode Weekly Contest.`
+          }
+        </div>
+      </div>
+    </div>`;
+    return;
+  }
+
+  const ph = PHASES[entry.phaseIdx];
+  const pat = ph.patterns[entry.patternIdx];
+  const pat2 = ph.patterns[(entry.patternIdx + 1) % ph.patterns.length];
+  const revDate = addDays(d, -7);
+  const revEntry = getEntry(revDate);
+
+  let revHTML = '';
+  if (revEntry && !revEntry.weekend) {
+    const revPh = PHASES[revEntry.phaseIdx];
+    const revPat = revPh.patterns[revEntry.patternIdx];
+    revHTML = `<div class="rev-block"><span class="rev-block-icon">↻</span>
+      <span><strong>Revision tonight (10–11 PM):</strong> Re-solve 3 problems from ${fmt(revDate)} — topic was <em>${revPat ? revPat.name : revPh.topic}</em>. No hints. Write pattern from memory first.</span>
+    </div>`;
+  } else if (d > addDays(START, 3)) {
+    const r3 = addDays(d, -3);
+    const r3e = getEntry(r3);
+    if (r3e && !r3e.weekend) {
+      const rPh = PHASES[r3e.phaseIdx];
+      const rPat = rPh.patterns[r3e.patternIdx];
+      revHTML = `<div class="rev-block"><span class="rev-block-icon">↻</span>
+        <span><strong>+3 day revision tonight:</strong> Re-solve 2 problems from ${fmt(r3)} — topic was <em>${rPat ? rPat.name : rPh.topic}</em>.</span>
+      </div>`;
+    }
+  }
+
+  function renderPat(p) {
+    if (!p) return '';
+    const qLinks = p.qs.map(q => {
+      const cls = q.d === 'e' ? 'q-easy' : q.d === 'm' ? 'q-medium' : q.d === 'h' ? 'q-hard' : 'q-ext';
+      const label = q.d === 'e' ? 'E' : q.d === 'm' ? 'M' : q.d === 'h' ? 'H' : '↗';
+      return `<a href="${q.u}" class="q-link ${cls}" target="_blank"><span class="q-diff">[${label}]</span>${q.t}</a>`;
+    }).join('');
+    return `<div class="pattern-card">
+      <div class="pc-name">${p.name}</div>
+      <div class="q-links">${qLinks}</div>
+    </div>`;
+  }
+
+  container.innerHTML = `<div class="day-detail">
+    <div class="dd-header">
+      <div class="dd-date">${fmtFull(d)}</div>
+      <div class="dd-chip" style="background:${ph.bg};color:${ph.color}">${ph.topic}</div>
+      <div class="dd-chip" style="background:rgba(96,165,250,.1);color:var(--blue)">Day ${entry.dayNum} / ${ph.days}</div>
+    </div>
+    <div class="dd-body">
+      ${revHTML}
+
+      <div class="time-block">
+        <div class="tb-time">10:00 – 11:00 PM · Revision</div>
+        <div class="tb-title">Re-solve yesterday's flagged problems + spaced revision</div>
+        <div class="tb-desc">No hints. Write pattern name from memory first. If you can't recall, re-read your notes (5 min max), then solve.</div>
+      </div>
+
+      <div class="time-block">
+        <div class="tb-time">11:00 PM – 1:00 AM · Learn + First pattern</div>
+        <div class="tb-title">${pat ? pat.name : ph.topic} — 3–4 problems</div>
+        <div class="tb-desc">Watch concept video (20 min max) → take notes → solve easy first → then medium. 15 min struggle rule before checking approach.</div>
+        ${renderPat(pat)}
+      </div>
+
+      <div class="time-block">
+        <div class="tb-time">1:00 – 2:30 AM · Push harder — second pattern</div>
+        <div class="tb-title">${pat2 ? pat2.name : 'Continue ' + ph.topic} — 2–3 medium/hard</div>
+        <div class="tb-desc">30 min per problem. Timer on. After timer → check approach only → implement yourself.</div>
+        ${renderPat(pat2)}
+      </div>
+
+      <div class="time-block">
+        <div class="tb-time">2:30 – 3:00 AM · Log</div>
+        <div class="log-block">Write: problems solved · patterns used · what tripped you up · flag for revision at +3 days (${fmt(addDays(d,3))}) and +7 days (${fmt(addDays(d,7))})</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ─── REVISION TABLE ──────────────────────────────────────────────────────────
+
+function buildRevisionTable() {
+  const body = document.getElementById('revBody');
+  const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  SCHEDULE.filter(e => !e.weekend && !e.tail).forEach(entry => {
+    const d = entry.date;
+    const ph = PHASES[entry.phaseIdx];
+    const pat = ph.patterns[entry.patternIdx];
+
+    const r3 = addDays(d, 3), r7 = addDays(d, 7), r14 = addDays(d, 14);
+
+    // what's being revised on this day
+    const incomingRev = [];
+    [-3,-7,-14].forEach(offset => {
+      const src = addDays(d, offset);
+      const srcEntry = getEntry(src);
+      if (srcEntry && !srcEntry.weekend) {
+        const srcPh = PHASES[srcEntry.phaseIdx];
+        const srcPat = srcPh.patterns[srcEntry.patternIdx];
+        const label = offset === -3 ? '+3d rev' : offset === -7 ? '+7d rev' : '+14d rev';
+        const color = offset === -3 ? 'var(--teal)' : offset === -7 ? 'var(--amber)' : 'var(--pink)';
+        incomingRev.push(`<span style="font-size:10px;color:${color};font-family:var(--mono)">[${label}] ${srcPat ? srcPat.name : srcPh.topic} from ${fmt(src)}</span>`);
+      }
+    });
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="rev-day-cell">${fmt(d)}</td>
+      <td class="rev-day-cell">${DAYS[d.getDay()]}</td>
+      <td class="rev-topic-cell">
+        <span style="font-size:11px;background:${ph.bg};color:${ph.color};padding:2px 7px;border-radius:4px;font-family:var(--mono)">${ph.topic}</span><br>
+        <span style="font-size:12px;color:var(--muted);margin-top:3px;display:block">${pat ? pat.name : ''}</span>
+      </td>
+      <td class="rev-action-cell">
+        <span class="rev-tag rt-learn">LEARN</span><br>
+        ${pat ? pat.qs.map(q => `<a href="${q.u}" style="color:${q.d==='e'?'var(--green)':q.d==='m'?'var(--amber)':'var(--coral)'};font-size:11px;text-decoration:none;display:block;padding:1px 0">${q.t}</a>`).join('') : ''}
+      </td>
+      <td class="rev-action-cell">
+        ${incomingRev.length ? incomingRev.join('<br>') : '<span style="font-size:11px;color:var(--border2)">—</span>'}
+        ${d <= addDays(START, 2) ? '' : `<br><span style="font-size:10px;color:var(--border2)">Your Day+3→${fmt(r3)} Day+7→${fmt(r7)} Day+14→${fmt(r14)}</span>`}
+      </td>
+    `;
+    body.appendChild(tr);
+  });
+}
+
+// ─── VIEW SWITCHING ──────────────────────────────────────────────────────────
+
+function showView(id) {
+  ['overview','calendar','revision','weekend'].forEach(v => {
+    const el = document.getElementById('v-'+v);
+    if (el) el.classList.toggle('on', v === id);
+  });
+  if (id === 'calendar') {
+    renderCalendar();
+    // auto-show today
+    if (!selectedDate) { selectedDate = new Date(TODAY); showDayDetail(TODAY); }
+  }
+}
+
+function setActive(el) {
+  document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function setActiveSidebar(topicId) {
+  document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('sb-' + topicId);
+  if (el) el.classList.add('active');
+}
+
+function scrollToPhase(ph) {
+  // jump calendar to that month
+  calMonth = new Date(ph.startDate.getFullYear(), ph.startDate.getMonth(), 1);
+  selectedDate = new Date(ph.startDate);
+  // advance to first weekday
+  while (isWeekend(selectedDate)) selectedDate = addDays(selectedDate, 1);
+  renderCalendar();
+  showDayDetail(selectedDate);
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+
+initOverview();
+buildRevisionTable();
+renderCalendar();
+showDayDetail(TODAY);
+
+</script>
+</body>
+</html>
